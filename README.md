@@ -1,13 +1,27 @@
 # skills
 
-AI skills that audit a codebase without rewriting it. Each one reports a short numbered plan and stops. Nothing changes until you pick an item.
+AI skills for frontend codebases. Each skill is a folder with a `SKILL.md` file, so it works with any agent that supports skills.
 
-Each skill is a plain `SKILL.md` file, so it works with any AI agent that supports skills.
+## Skills
 
-| Skill | What it audits |
-| --- | --- |
-| [`organize`](skills/organize/SKILL.md) | Structure: scattered concepts, shallow folders, pass-through layers, dead files and dependencies, components worth extracting |
-| [`design-token`](skills/design-token/SKILL.md) | Styles: raw colors, magic numbers, repeated class chains, copied package CSS |
+### [organize](organize/SKILL.md)
+
+Cleans up a codebase's structure while keeping its stack and folder names.
+
+- Merges helpers, constants and hooks that are split across files
+- Flattens folders that hold only one or two files
+- Removes layers that only pass props through
+- Deletes dead exports, unused files and comments that restate the code
+- Extracts a component only when the same UI repeats in three or more places
+
+### [design-token](design-token/SKILL.md)
+
+Moves hardcoded styles into design tokens without changing the design.
+
+- Raw hex and rgb colors → semantic tokens
+- Arbitrary values like `mt-[13px]` → the nearest scale step
+- Class chains repeated across components → one shared utility
+- Package CSS pasted into local files → an import
 
 ## Install
 
@@ -15,18 +29,16 @@ Each skill is a plain `SKILL.md` file, so it works with any AI agent that suppor
 git clone https://github.com/umurkose/skills.git
 ```
 
-Copy the folders inside `skills/skills/` into the folder your agent loads skills from, then restart the agent.
+Copy the skill folders you want into the folder your agent loads skills from, then restart the agent.
 
 ## Usage
-
-Ask your agent to run a skill on a folder, for example:
 
 ```text
 /organize src
 /design-token src
 ```
 
-The skill writes a report and stops. Apply items by number: `apply 1` or `apply 1 2`.
+The skill reads the folder, reports a numbered plan and stops. Nothing changes until you apply items by number: `apply 1` or `apply 1 2`.
 
 ## License
 
